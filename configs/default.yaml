@@ -1,0 +1,14 @@
+seed: 42
+target: Biopsy
+test_size: 0.20
+cv_folds: 5
+missing_threshold: 0.5
+leaky_columns: [Hinselmann, Schiller, Citology]
+dx_columns: ["Dx:Cancer", "Dx:CIN", "Dx:HPV", "Dx"]
+recall_target: 0.80
+bootstrap_resamples: 1000
+k_values: [3, 5, 8, 12, 18]
+data_url: https://archive.ics.uci.edu/static/public/383/cervical+cancer+risk+factors.zip
+uci_id: 383
+artifacts_dir: artifacts
+figures_dir: reports/figures

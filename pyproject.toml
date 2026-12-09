@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cervical-risk"
+version = "1.0.0"
+description = "Educational study of target leakage and honest evaluation on the UCI cervical cancer risk-factor data. Not a diagnostic tool."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Drake" }]
+requires-python = ">=3.11"
+dependencies = [
+  "scikit-learn==1.6.1",
+  "imbalanced-learn==0.13.0",
+  "numpy",
+  "pandas",
+  "matplotlib",
+  "PyYAML",
+  "ucimlrepo",
+]
+
+[project.scripts]
+cervical-risk = "cervical_risk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "BLE", "T20"]
+ignore = ["N803", "N806"]  # X_train / X_test are the standard ML names
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["T20"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:sklearn.*"]

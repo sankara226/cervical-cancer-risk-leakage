@@ -1,0 +1,9 @@
+# scikit-learn is pinned: 1.9 changes random-forest results and breaks reproduction.
+scikit-learn==1.6.1
+imbalanced-learn==0.13.0
+numpy==2.2.6
+scipy==1.17.1
+pandas==3.1.2
+matplotlib==3.11.2
+PyYAML==6.0.4
+ucimlrepo==0.0.7
