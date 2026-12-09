@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it and the dataset below."
+title: "cervical-cancer-risk-leakage: target leakage and honest evaluation on tabular medical data"
+type: software
+authors:
+  - name: "Drake"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-09
+references:
+  - type: dataset
+    title: "Cervical Cancer (Risk Factors)"
+    authors:
+      - family-names: Fernandes
+        given-names: Kelwin
+      - family-names: Cardoso
+        given-names: Jaime
+      - family-names: Fernandes
+        given-names: Jessica
+    year: 2017
+    publisher:
+      name: "UCI Machine Learning Repository"
+    doi: 10.24432/C5Z310
+    url: "https://archive.ics.uci.edu/dataset/383/cervical+cancer+risk+factors"
+    license: CC-BY-4.0
+  - type: conference-paper
+    title: "Transfer Learning with Partial Observability Applied to Cervical Cancer Screening"
+    authors:
+      - family-names: Fernandes
+        given-names: Kelwin
+      - family-names: Cardoso
+        given-names: Jaime S.
+      - family-names: Fernandes
+        given-names: Jessica C.
+    year: 2017
+    conference:
+      name: "Iberian Conference on Pattern Recognition and Image Analysis"
