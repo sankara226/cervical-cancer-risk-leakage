@@ -166,3 +166,7 @@ from the masking audit in the companion repository (source commit linked in the 
 Dataset by Kelwin Fernandes, Jaime S. Cardoso and Jessica C. Fernandes (UCI Machine Learning
 Repository). Code by Drake. The original exploration notebook is kept in
 [notebooks/cervical_cancer.ipynb](notebooks/cervical_cancer.ipynb).
+
+## Contact
+
+Questions or feedback: reach me on [LinkedIn](https://www.linkedin.com/in/josu%C3%A9-ou%C3%A9draogo-077a2a372).
