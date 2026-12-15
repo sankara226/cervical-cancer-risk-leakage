@@ -23,7 +23,7 @@ def render(results: dict) -> str:
     fs = cmp_["feature_selection"]
     lines = [
         f"Data after cleaning: {d['n_rows']} patients, {d['n_features']} columns besides the target, "
-        f"{_pct(d['positive_rate'])} positive biopsies. Train {d['train']['n']} "
+        f"{_pct(d['positive_rate'])} positive ({d.get('positive_class', 'positive class')}). Train {d['train']['n']} "
         f"({d['train']['positives']} positives), locked test {d['test']['n']} "
         f"({d['test']['positives']} positives).",
         "",
@@ -76,9 +76,14 @@ def render(results: dict) -> str:
 
 def render_headline(results: dict) -> str:
     audit, test = results["audit"]["cv"], results["test"]
-    return (f"**Finding:** a score of {audit[0]['roc_auc']:.2f} ROC-AUC collapses to "
+    drop = audit[0]["roc_auc"] - audit[-1]["roc_auc"]
+    change = "collapses to" if drop > 0.1 else "barely moves, to"
+    # Lower CI bound under 0.6: the test set cannot rule out a near-random model.
+    verdict = ("the model barely beats random" if test["ci"]["roc_auc"][0] < 0.6
+               else "the model separates the classes well")
+    return (f"**Finding:** a score of {audit[0]['roc_auc']:.2f} ROC-AUC {change} "
             f"{audit[-1]['roc_auc']:.2f} once the leaky columns are removed, and on the locked "
-            f"test set the model barely beats random (ROC-AUC {test['roc_auc']:.3f}, 95% CI "
+            f"test set {verdict} (ROC-AUC {test['roc_auc']:.3f}, 95% CI "
             f"{test['ci']['roc_auc'][0]:.3f} to {test['ci']['roc_auc'][1]:.3f}; lift {test['lift']:.2f}x).")
 
 

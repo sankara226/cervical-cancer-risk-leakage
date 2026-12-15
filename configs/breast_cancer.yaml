@@ -1,0 +1,16 @@
+# Second dataset: checks that the pipeline transfers and that the audit catches a planted leak.
+seed: 42
+target: malignant
+test_size: 0.20
+cv_folds: 5
+missing_threshold: 0.5
+leaky_columns: ["Pathology report flag (planted leak)"]
+dx_columns: []
+leaky_name: planted leak
+uncertain_name: none
+class_names: [benign, malignant]
+recall_target: 0.80
+bootstrap_resamples: 1000
+k_values: [3, 5, 8, 12, 18]
+artifacts_dir: artifacts/breast_cancer
+figures_dir: reports/external/figures

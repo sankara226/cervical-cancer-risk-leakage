@@ -62,11 +62,12 @@ def run_data(cfg: Config, data_path: Path | None = None) -> dict:
         "n_features": int(data.frame.shape[1] - 1),
         "positives": int(y.sum()),
         "positive_rate": float(y.mean()),
+        "positive_class": cfg.class_names[1],
         "train": {"n": int(len(sp.y_train)), "positives": int(sp.y_train.sum())},
         "test": {"n": int(len(sp.y_test)), "positives": int(sp.y_test.sum())},
     }
     _update(cfg, "data", summary)
-    plots.missing_values(data.missing_share, cfg.missing_threshold, cfg.figures_dir)
+    plots.missing_values(data.missing_share, cfg.missing_threshold, summary["n_raw_rows"], cfg.figures_dir)
     return summary
 
 
@@ -154,7 +155,7 @@ def run_test(cfg: Config, data_path: Path | None = None) -> dict:
     out["ci"] = ci.to_dict()
     _update(cfg, "test", out)
     pred = (proba >= threshold["threshold"]).astype(int)
-    plots.confusion(sp.y_test.to_numpy(), pred, models.LOGREG, cfg.figures_dir)
+    plots.confusion(sp.y_test.to_numpy(), pred, models.LOGREG, cfg.class_names, cfg.figures_dir)
     return out
 
 

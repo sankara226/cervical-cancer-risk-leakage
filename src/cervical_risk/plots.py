@@ -25,14 +25,18 @@ def _save(fig: plt.Figure, out_dir: Path, name: str) -> Path:
     return path
 
 
-def missing_values(missing_share: pd.Series, threshold: float, out_dir: Path) -> Path:
+def missing_values(missing_share: pd.Series, threshold: float, n_rows: int, out_dir: Path) -> Path:
     miss = missing_share[missing_share > 0].sort_values(ascending=False)
-    fig, ax = plt.subplots(figsize=(8, 7))
+    fig, ax = plt.subplots(figsize=(8, 7 if len(miss) else 2))
+    if miss.empty:
+        ax.text(0.5, 0.5, "No missing values", ha="center", va="center")
+        ax.set_axis_off()
+        return _save(fig, out_dir, "missing_values.png")
     ax.barh(miss.index, miss.values, color=BLUE)
     ax.axvline(threshold, color="red", ls="--", label=f"{threshold:.0%} missing")
     ax.invert_yaxis()
     ax.set_xlabel("Share of patients with a missing value")
-    ax.set_title("Missing values per column (raw data, 858 rows)")
+    ax.set_title(f"Missing values per column (raw data, {n_rows} rows)")
     ax.legend()
     return _save(fig, out_dir, "missing_values.png")
 
@@ -96,7 +100,7 @@ def cv_vs_test(cv_row: dict, test: dict, audit: list[dict], out_dir: Path) -> Pa
     axes[0].axhline(0.5, ls="--", c="gray", label="random (0.5)")
     axes[1].axhline(test["random_pr_auc"], ls="--", c="gray", label="random (positive rate)")
     for ax in axes:
-        ax.legend(fontsize=8)
+        ax.legend(fontsize=8, loc="lower right")
     fig.suptitle("Cross-validation versus locked test set (test bar: 95% bootstrap CI)\n"
                  "RF-audit = random forest, 300 trees, class_weight balanced", fontsize=11)
     return _save(fig, out_dir, "cv_vs_test.png")
@@ -117,9 +121,10 @@ def precision_recall(y: np.ndarray, oof: np.ndarray, threshold: dict, model: str
     return _save(fig, out_dir, "precision_recall_threshold.png")
 
 
-def confusion(y_test: np.ndarray, pred: np.ndarray, model: str, out_dir: Path) -> Path:
+def confusion(y_test: np.ndarray, pred: np.ndarray, model: str, class_names: tuple[str, ...],
+              out_dir: Path) -> Path:
     fig, ax = plt.subplots(figsize=(5.5, 4.5))
-    ConfusionMatrixDisplay.from_predictions(y_test, pred, display_labels=["Biopsy -", "Biopsy +"],
+    ConfusionMatrixDisplay.from_predictions(y_test, pred, display_labels=list(class_names),
                                             cmap="Blues", ax=ax, colorbar=False)
     ax.set_title(f"Locked test set confusion matrix\n{model}", fontsize=10)
     return _save(fig, out_dir, "test_confusion_matrix.png")

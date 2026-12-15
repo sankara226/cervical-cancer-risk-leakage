@@ -9,7 +9,7 @@ from .evaluate import cv_scores
 
 
 def positive_rate_by_flag(X: pd.DataFrame, y: pd.Series, columns: list[str]) -> pd.DataFrame:
-    """Biopsy-positive rate when a binary column is 0 versus 1 (training rows only)."""
+    """Positive-class rate when a binary column is 0 versus 1 (training rows only)."""
     rows = []
     for c in columns:
         rows.append({"column": c,
@@ -21,15 +21,20 @@ def positive_rate_by_flag(X: pd.DataFrame, y: pd.Series, columns: list[str]) -> 
 
 def leakage_audit(X_train: pd.DataFrame, y_train: pd.Series, cfg: Config,
                   cv: StratifiedKFold) -> list[dict]:
-    """Same forest, three feature sets: all, minus screening exams, minus Dx too."""
+    """Same forest on all columns, without the leaky columns, and without the uncertain ones too."""
     all_cols = list(X_train.columns)
-    no_screening = [c for c in all_cols if c not in cfg.leaky_columns]
-    clean = [c for c in no_screening if c not in cfg.dx_columns]
+    no_leaky = [c for c in all_cols if c not in cfg.leaky_columns]
+    clean = [c for c in no_leaky if c not in cfg.dx_columns]
+    leaky, uncertain = cfg.leaky_name, cfg.uncertain_name
+    feature_sets = [(f"all columns (with {leaky})", all_cols)]
+    if cfg.dx_columns:
+        feature_sets += [(f"without {leaky} ({uncertain} kept)", no_leaky),
+                         (f"without {leaky} and {uncertain}", clean)]
+    else:
+        feature_sets.append((f"without {leaky}", clean))
     model = models.rf_audit(cfg.seed)
     results = []
-    for name, cols in (("all columns (with screening exams)", all_cols),
-                       ("without screening exams (Dx kept)", no_screening),
-                       ("without screening exams and Dx", clean)):
+    for name, cols in feature_sets:
         r = cv_scores(model, X_train[cols], y_train, cv, models.RF_AUDIT)
         r["feature_set"] = name
         results.append(r)

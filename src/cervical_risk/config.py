@@ -19,6 +19,9 @@ class Config:
     missing_threshold: float = 0.5
     leaky_columns: tuple[str, ...] = ("Hinselmann", "Schiller", "Citology")
     dx_columns: tuple[str, ...] = ("Dx:Cancer", "Dx:CIN", "Dx:HPV", "Dx")
+    leaky_name: str = "screening exams"
+    uncertain_name: str = "Dx"
+    class_names: tuple[str, ...] = ("Biopsy -", "Biopsy +")
     recall_target: float = 0.80
     bootstrap_resamples: int = 1000
     k_values: tuple[int, ...] = (3, 5, 8, 12, 18)
@@ -34,6 +37,8 @@ class Config:
             "missing_threshold must be in (0, 1]": 0 < self.missing_threshold <= 1,
             "recall_target must be in (0, 1]": 0 < self.recall_target <= 1,
             "bootstrap_resamples must be >= 1": self.bootstrap_resamples >= 1,
+            "class_names must have two entries": len(self.class_names) == 2,
+            "leaky_columns must not be empty": len(self.leaky_columns) > 0,
             "k_values must be positive": all(k > 0 for k in self.k_values),
             "target must not be a leaky or Dx column": self.target
             not in (*self.leaky_columns, *self.dx_columns),
@@ -47,7 +52,7 @@ class Config:
         return (*self.leaky_columns, *self.dx_columns)
 
 
-_TUPLES = {"leaky_columns", "dx_columns", "k_values"}
+_TUPLES = {"leaky_columns", "dx_columns", "k_values", "class_names"}
 _PATHS = {"artifacts_dir", "figures_dir"}
 
 

@@ -32,3 +32,13 @@ def test_cv_scores_label_model(synthetic, cfg):
     r = cv_scores(models.logreg(), sp.X_train, sp.y_train, make_cv(3, 0), "label")
     assert r["model"] == "label"
     assert len(r["pr_auc_folds"]) == 3
+
+
+def test_audit_without_uncertain_columns_has_two_sets(synthetic, cfg):
+    from dataclasses import replace
+
+    sp = split(clean(synthetic, cfg).frame, cfg)
+    X = sp.X_train.drop(columns=list(cfg.dx_columns))
+    cfg2 = replace(cfg, dx_columns=(), leaky_name="planted leak")
+    audit = leakage.leakage_audit(X, sp.y_train, cfg2, make_cv(cfg.cv_folds, cfg.seed))
+    assert [r["feature_set"] for r in audit] == ["all columns (with planted leak)", "without planted leak"]
