@@ -26,7 +26,7 @@ leakage audit, and **RF-compare** (the same plus `min_samples_leaf=3`) for the m
 is why the same 26 features score differently in the two tables.
 
 <!-- results:full:start -->
-Data after cleaning: 835 patients, 33 columns besides the target, 6.5% positive biopsies. Train 668 (43 positives), locked test 167 (11 positives).
+Data after cleaning: 835 patients, 33 columns besides the target, 6.5% positive (Biopsy +). Train 668 (43 positives), locked test 167 (11 positives).
 
 **Leakage audit** (5-fold CV on the training set):
 
@@ -97,6 +97,7 @@ Requires Python 3.11. CPU only, about half a minute end to end.
 ```bash
 make install            # .venv + pinned dependencies + editable package
 make run                # python -m cervical_risk all: download, audit, compare, threshold, test, report
+make external           # same pipeline on the second dataset
 make test               # pytest, synthetic data, no network
 make lint               # ruff
 ```
@@ -137,6 +138,13 @@ not redistributed here. Code in this repository is MIT-licensed ([LICENSE](LICEN
 
 See also the [model card](docs/MODEL_CARD.md).
 
+## Second dataset
+
+The same pipeline, unchanged, also runs on the Breast Cancer Wisconsin (Diagnostic) data with one
+planted leaky column. There the model separates the classes almost perfectly, which shows the weak
+cervical result comes from the data and not from the code. Results and reading:
+[reports/external/RESULTS.md](reports/external/RESULTS.md).
+
 ## Roadmap
 
 - Add `reports/part1_results.json` from the companion project and rerun `make report` to build the
@@ -146,7 +154,7 @@ See also the [model card](docs/MODEL_CARD.md).
 
 ## Companion project
 
-[covid-xray-classifier](https://github.com/<your-github-username>/covid-xray-classifier) studies
+[covid-xray-classifier](https://github.com/sankara226/covid-xray-classifier) studies
 shortcut learning on chest X-rays. The two projects form a pair: that one shows a model learning the
 image source instead of the disease, this one shows a tabular model learning from target leakage.
 
