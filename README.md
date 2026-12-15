@@ -147,8 +147,6 @@ cervical result comes from the data and not from the code. Results and reading:
 
 ## Roadmap
 
-- Add `reports/part1_results.json` from the companion project and rerun `make report` to build the
-  two-project comparison figure (skipped until that file exists).
 - Repeated cross-validation to tighten the CV estimates.
 - Calibration analysis of the final model.
 
@@ -157,6 +155,11 @@ cervical result comes from the data and not from the code. Results and reading:
 [covid-xray-classifier](https://github.com/sankara226/covid-xray-classifier) studies
 shortcut learning on chest X-rays. The two projects form a pair: that one shows a model learning the
 image source instead of the disease, this one shows a tabular model learning from target leakage.
+
+![Two projects comparison](reports/figures/two_projects_comparison.png)
+
+The Project 1 numbers come from [reports/part1_results.json](reports/part1_results.json), copied
+from the masking audit in the companion repository (source commit linked in the file).
 
 ## Credits
 

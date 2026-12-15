@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/sankara226/covid-xray-classifier/blob/4156fc54d3d78c9f4f1f8fe46a756a517d538b62/README.md",
+  "metric": "test ROC-AUC, masking audit",
+  "step7_masking_auc": {
+    "Full image": 0.9498,
+    "Lungs hidden": 0.8194,
+    "Lungs only": 0.6624,
+    "Corner hidden (control)": 0.9237
+  }
+}
